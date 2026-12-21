@@ -1,32 +1,27 @@
-// app.js (Versi BEFORE - sengaja dibuat bermasalah untuk direfactor)
-
-// Fungsi 1: nama buruk, tanpa JSDoc, struktur bertele-tele
-function p(a, b) {
-  if (a > 0) {
-    return a * b;
-  } else {
-    return 0;
-  }
-}
-
-// Fungsi 2: hardcoded credential, nama variabel 1 huruf, tanpa validasi
-function login(u, pw) {
-  const SECRET = "admin123";
-  if (u == "admin" && pw == SECRET) {
-    return true;
-  } else {
+/**
+ * Memverifikasi kredensial login pengguna menggunakan password dari environment.
+ * @param {string} username - Username yang dimasukkan pengguna.
+ * @param {string} password - Password yang dimasukkan pengguna.
+ * @returns {boolean} True jika kredensial valid, false jika tidak.
+ */
+function authenticateUser(username, password) {
+  if (typeof username !== "string" || typeof password !== "string") {
     return false;
   }
-}
 
-// Fungsi 3: duplikasi logika, magic number, tanpa dokumentasi
-function d(x) {
-  if (x > 100000) {
-    var r = x * 0.1;
-    return x - r;
-  } else {
-    return x;
+  const normalizedUsername = username.trim();
+  if (!normalizedUsername || !password) {
+    return false;
   }
+
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  if (!expectedPassword) {
+    return false;
+  }
+
+  return normalizedUsername === "admin" && password === expectedPassword;
 }
 
-module.exports = { p, login, d };
+module.exports = {
+  authenticateUser,
+};
